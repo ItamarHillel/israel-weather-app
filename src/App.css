@@ -438,3 +438,121 @@ body {
   border: 1px solid var(--accent-border);
 }
 
+/* ===== רספונסיביות ===== */
+@media (max-width: 900px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .weather-card {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .nav-left,
+  .nav-links {
+    width: 100%;
+  }
+
+  .nav-left {
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .home h1,
+  .history h1,
+  .about h1 {
+    font-size: 1.6rem;
+  }
+
+  .weather-card {
+    padding: 22px 16px;
+  }
+
+  .detail-row {
+    padding: 11px 12px;
+  }
+
+  .detail-label,
+  .detail-value,
+  .about p {
+    font-size: 0.95rem;
+  }
+
+  .about-section {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 18px 12px;
+  }
+
+  .navbar {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
+  .theme-toggle {
+    font-size: 1.1rem;
+    padding: 6px 10px;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+    padding: 7px 10px;
+  }
+
+  .home h1,
+  .history h1,
+  .about h1 {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  .weather-emoji {
+    font-size: 3rem;
+  }
+
+  .weather-card h2 {
+    font-size: 1.35rem;
+  }
+
+  .detail-icon {
+    width: 28px;
+    font-size: 1.1rem;
+  }
+
+  .history {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .history table {
+    min-width: 520px;
+  }
+}
+
