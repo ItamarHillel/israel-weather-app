@@ -1,0 +1,440 @@
+/* ===== ערכת נושא כהה ===== */
+body.dark {
+  --bg: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+  --text: #e0e0e0;
+  --text-heading: #fff;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-label: rgba(255, 255, 255, 0.7);
+  --navbar-bg: rgba(15, 32, 39, 0.95);
+  --navbar-shadow: rgba(0, 0, 0, 0.3);
+  --navbar-border: rgba(255, 255, 255, 0.08);
+  --link-color: rgba(255, 255, 255, 0.85);
+  --link-hover-bg: rgba(255, 255, 255, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: rgba(0, 0, 0, 0.25);
+  --row-bg: rgba(255, 255, 255, 0.05);
+  --row-hover: rgba(255, 255, 255, 0.1);
+  --select-bg: rgba(255, 255, 255, 0.08);
+  --select-border: rgba(255, 255, 255, 0.15);
+  --select-focus-bg: rgba(255, 255, 255, 0.12);
+  --select-option-bg: #1a2a33;
+  --accent: #4fc3f7;
+  --accent-bg: rgba(79, 195, 247, 0.15);
+  --accent-border: rgba(79, 195, 247, 0.2);
+  --accent-hover: rgba(79, 195, 247, 0.08);
+  --error-color: #ef5350;
+  --error-bg: rgba(239, 83, 80, 0.12);
+  --error-border: rgba(239, 83, 80, 0.25);
+  --empty-border: rgba(255, 255, 255, 0.15);
+  --empty-text: rgba(255, 255, 255, 0.6);
+  --empty-sub: rgba(255, 255, 255, 0.4);
+  --td-border: rgba(255, 255, 255, 0.06);
+  --td-color: rgba(255, 255, 255, 0.8);
+  --toggle-bg: rgba(255, 255, 255, 0.1);
+  --toggle-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== ערכת נושא בהיר ===== */
+body.light {
+  --bg: linear-gradient(160deg, #e8f0fe, #d4e4f7, #c3daf0);
+  --text: #333;
+  --text-heading: #1a2a3a;
+  --text-muted: #6b7c8d;
+  --text-label: #555;
+  --navbar-bg: rgba(255, 255, 255, 0.92);
+  --navbar-shadow: rgba(0, 0, 0, 0.08);
+  --navbar-border: rgba(0, 0, 0, 0.06);
+  --link-color: #2c3e50;
+  --link-hover-bg: rgba(0, 0, 0, 0.06);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --row-bg: rgba(0, 0, 0, 0.03);
+  --row-hover: rgba(0, 0, 0, 0.06);
+  --select-bg: rgba(255, 255, 255, 0.9);
+  --select-border: #bdc3c7;
+  --select-focus-bg: #fff;
+  --select-option-bg: #fff;
+  --accent: #2980b9;
+  --accent-bg: rgba(41, 128, 185, 0.1);
+  --accent-border: rgba(41, 128, 185, 0.2);
+  --accent-hover: rgba(41, 128, 185, 0.06);
+  --error-color: #c0392b;
+  --error-bg: #fdecea;
+  --error-border: rgba(192, 57, 43, 0.2);
+  --empty-border: rgba(0, 0, 0, 0.15);
+  --empty-text: #666;
+  --empty-sub: #999;
+  --td-border: #ecf0f1;
+  --td-color: #444;
+  --toggle-bg: rgba(0, 0, 0, 0.06);
+  --toggle-hover: rgba(0, 0, 0, 0.1);
+}
+
+/* ===== גלובלי ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ===== ניווט ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(10px);
+  color: var(--text-heading);
+  padding: 16px 32px;
+  box-shadow: 0 4px 20px var(--navbar-shadow);
+  border-bottom: 1px solid var(--navbar-border);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  background: var(--link-hover-bg);
+  transform: translateY(-1px);
+}
+
+/* ===== כפתור מצב תצוגה ===== */
+.theme-toggle {
+  background: var(--toggle-bg);
+  border: none;
+  font-size: 1.25rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-hover);
+  transform: scale(1.1);
+}
+
+/* ===== דף בית ===== */
+.home {
+  text-align: center;
+}
+
+.home h1 {
+  margin-bottom: 8px;
+  font-size: 1.8rem;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.home select {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1rem;
+  border: 2px solid var(--select-border);
+  border-radius: 12px;
+  background: var(--select-bg);
+  color: var(--text);
+  cursor: pointer;
+  direction: rtl;
+  transition: all 0.3s ease;
+}
+
+.home select option {
+  background: var(--select-option-bg);
+  color: var(--text);
+}
+
+.home select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+  background: var(--select-focus-bg);
+}
+
+.loading {
+  margin-top: 24px;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.error-message {
+  margin-top: 18px;
+  color: var(--error-color);
+  font-size: 1rem;
+  background: var(--error-bg);
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--error-border);
+}
+
+.fallback-note {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  background: var(--card-bg);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  opacity: 0.85;
+}
+
+/* ===== כרטיס מזג אוויר ===== */
+.weather-card {
+  margin-top: 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 32px var(--card-shadow);
+  border: 1px solid var(--card-border);
+  text-align: center;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.weather-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+}
+
+.weather-card h2 {
+  margin: 10px 0 18px;
+  font-size: 1.6rem;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--row-bg);
+  padding: 12px 18px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.detail-row:hover {
+  background: var(--row-hover);
+}
+
+.detail-icon {
+  font-size: 1.3rem;
+  width: 36px;
+  text-align: center;
+}
+
+.detail-label {
+  flex: 1;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-label);
+  font-size: 0.95rem;
+  margin-right: 4px;
+}
+
+.detail-value {
+  font-size: 1.05rem;
+  color: var(--text-heading);
+  font-weight: 500;
+}
+
+/* ===== דף היסטוריה ===== */
+.history {
+  text-align: center;
+}
+
+.history h1 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.empty-state {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 40px 20px;
+  border: 1px dashed var(--empty-border);
+}
+
+.empty-state p:first-child {
+  font-size: 1.15rem;
+  color: var(--empty-text);
+  margin-bottom: 8px;
+}
+
+.empty-state p:last-child {
+  font-size: 0.95rem;
+  color: var(--empty-sub);
+}
+
+.history table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--card-shadow);
+  border: 1px solid var(--card-border);
+  transition: background 0.3s;
+}
+
+.history th,
+.history td {
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.history th {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--accent-border);
+}
+
+.history td {
+  border-bottom: 1px solid var(--td-border);
+  color: var(--td-color);
+  font-size: 0.95rem;
+}
+
+.history tbody tr {
+  transition: background 0.2s;
+}
+
+.history tbody tr:hover {
+  background: var(--accent-hover);
+}
+
+.history p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ===== דף אודות ===== */
+.about {
+  text-align: center;
+}
+
+.about h1 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.about-section {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px var(--card-shadow);
+  border: 1px solid var(--card-border);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.about-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--card-shadow);
+}
+
+.about-section h2 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.about p {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-label);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tech-badge {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--accent-border);
+}
+
